@@ -1,42 +1,22 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 
-// 1. React Props Children
-function Card({ title, children }) {
-  return (
-    <div style={{ border: '1px solid black', padding: '12px', marginBottom: '12px' }}>
-      <h3>{title}</h3>
-      {children}
-    </div>
-  );
-}
-
-// 2. React Events + 3. React Conditional Rendering
-function GoalChecker() {
-  const [isGoal, setIsGoal] = useState(false);
-
-  const shoot = () => {
-    setIsGoal(!isGoal);
-  };
-
-  return (
-    <div>
-      <button onClick={shoot}>Take the Shot!</button>
-      {isGoal ? <p>GOAL! You scored!</p> : <p>MISSED! Click the button to try again.</p>}
-    </div>
-  );
-}
-
 function App() {
+  // 1. React useState Hook
+  const [count, setCount] = useState(0);
+
+  // 2. React useEffect Hook (runs whenever count changes)
+  useEffect(() => {
+    document.title = `Clicked ${count} times`;
+  }, [count]);
+
   return (
     <div>
-      <h1>Task 03: Props Children, Events & Conditional Rendering</h1>
-      <Card title="Student Profile (Props Children)">
-        <p>This content is passed inside the Card component using props.children.</p>
-      </Card>
-      <Card title="Interactive Event & Conditional Rendering">
-        <GoalChecker />
-      </Card>
+      <h1>Task 04: React Hooks (useState & useEffect)</h1>
+      <p>You clicked the button {count} times.</p>
+      <button onClick={() => setCount(count + 1)}>
+        Increment Count
+      </button>
     </div>
   );
 }

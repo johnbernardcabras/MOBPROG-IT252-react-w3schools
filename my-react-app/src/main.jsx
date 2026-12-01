@@ -1,36 +1,42 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 
-// 1. React Function Component
-function FunctionCar() {
-  return <p>1. Function Component: Hi, I am a Car!</p>;
+// 1. React Props Children
+function Card({ title, children }) {
+  return (
+    <div style={{ border: '1px solid black', padding: '12px', marginBottom: '12px' }}>
+      <h3>{title}</h3>
+      {children}
+    </div>
+  );
 }
 
-// 2. React Class Component
-class ClassCar extends React.Component {
-  render() {
-    return <p>2. Class Component: Hi, I am a Class Car!</p>;
-  }
-}
+// 2. React Events + 3. React Conditional Rendering
+function GoalChecker() {
+  const [isGoal, setIsGoal] = useState(false);
 
-// 3. React Props
-function CarWithProps(props) {
-  return <p>3. Props: I am a {props.color} Car!</p>;
-}
+  const shoot = () => {
+    setIsGoal(!isGoal);
+  };
 
-// 4. React Destructuring Props
-function CarDestructured({ brand, model }) {
-  return <p>4. Destructured Props: My car is a {brand} {model}.</p>;
+  return (
+    <div>
+      <button onClick={shoot}>Take the Shot!</button>
+      {isGoal ? <p>GOAL! You scored!</p> : <p>MISSED! Click the button to try again.</p>}
+    </div>
+  );
 }
 
 function App() {
   return (
     <div>
-      <h1>Task 02: React Components & Props</h1>
-      <FunctionCar />
-      <ClassCar />
-      <CarWithProps color="red" />
-      <CarDestructured brand="Toyota" model="Vios" />
+      <h1>Task 03: Props Children, Events & Conditional Rendering</h1>
+      <Card title="Student Profile (Props Children)">
+        <p>This content is passed inside the Card component using props.children.</p>
+      </Card>
+      <Card title="Interactive Event & Conditional Rendering">
+        <GoalChecker />
+      </Card>
     </div>
   );
 }

@@ -1,12 +1,10 @@
-function App() {
-  return (
-    <div className="App">
-      <h1>Hello MOBPROG-IT252 World!</h1>
-      <h2>Happy 2026 SoCITFest!</h2>
-      <h2>Have a good long weekend and holiday</h2>
-      <h3>John Bernard Cabras</h3>
-    </div>
-  );
-}
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
 
-export default App;
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)

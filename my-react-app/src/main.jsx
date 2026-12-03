@@ -1,23 +1,12 @@
-import { createRoot } from 'react-dom/client'
-
-const users = [
-  { id: 1, name: 'John', age: 30 },
-  { id: 2, name: 'Jane', age: 25 },
-  { id: 3, name: 'Bob', age: 35 }
-];
-
-function UserList() {
+function App() {
   return (
-    <ul>
-      {users.map(user => 
-        <li key={user.id}>
-          {user.name} is {user.age} years old
-        </li>
-      )}
-    </ul>
+    <div className="App">
+      <h1>Hello MOBPROG-IT252 World!</h1>
+      <h2>Happy 2026 SoCITFest!</h2>
+      <h2>Have a good long weekend and holiday</h2>
+      <h3>John Bernard S Cabras</h3>
+    </div>
   );
 }
 
-createRoot(document.getElementById('root')).render(
-  <UserList />
-)
+export default App;

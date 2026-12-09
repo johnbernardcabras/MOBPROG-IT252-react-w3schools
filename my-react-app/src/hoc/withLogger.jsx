@@ -1,11 +1,13 @@
-import { useEffect } from 'react';
+import React, { useEffect } from 'react';
 
-export default function withLogger(WrappedComponent) {
-  return function ComponentWithLogger(props) {
+const withLogger = (WrappedComponent, componentName) => {
+  return (props) => {
     useEffect(() => {
-      console.log(`[HOC Logger] ${WrappedComponent.name || 'Component'} rendered`);
+      console.log(`Recruiter viewed: ${componentName}`);
     }, []);
 
-    return <WrappedComponent {...props} />;
+    return <WrappedComponent {...props} />; // Spread Operator
   };
-}
+};
+
+export default withLogger;

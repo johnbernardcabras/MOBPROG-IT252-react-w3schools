@@ -1,49 +1,122 @@
-import { Suspense, lazy, useState, useTransition, useContext } from 'react';
-import './styles/global.css';
+import React, { useState, useEffect, useMemo, useCallback, useTransition, useContext, Suspense, lazy } from 'react';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import { ThemeProvider, ThemeContext } from './context/ThemeContext';
-import Header from './components/Header';
+import headerStyles from './components/Header.module.css';
+import LegacyBadge from './components/LegacyBadge';
+import ProjectCard from './components/ProjectCard';
+import Modal from './components/Modal';
 import withLogger from './hoc/withLogger';
+import './styles/global.css';
+import './styles/variables.scss';
 
-const Home = lazy(() => import('./pages/Home'));
-const Projects = lazy(() => import('./pages/Projects'));
+// React Suspense (Lazy loading the Contact Form)
+const ContactForm = lazy(() => import('./components/ContactForm'));
 
-const LoggedHome = withLogger(Home);
-const LoggedProjects = withLogger(Projects);
+// Wrapping ProjectCard with our HOC
+const LoggedProjectCard = withLogger(ProjectCard, 'ProjectCard');
 
-function PortfolioLayout() {
-  const { theme } = useContext(ThemeContext);
-  const [activeRoute, setActiveRoute] = useState('home');
-  const [isPending, startTransition] = useTransition();
+const PortfolioContent = () => {
+  const { state, dispatch } = useContext(ThemeContext); // useContext
+  const [selectedProject, setSelectedProject] = useState(null); // useState
+  const [filter, setFilter] = useState('ALL');
+  const [isPending, startTransition] = useTransition(); // React Transitions
 
-  const navigateTo = (route) => {
+  // Sample APC 2nd Year Projects
+  const projects = [
+    { id: 1, title: "APC Shuttle Tracker", course: "MOBPROG", techStack: ["React Native", "Firebase"], isCompleted: true },
+    { id: 2, title: "Makati Cafeteria Queue App", course: "WEBPROG", techStack: ["React", "Node.js"], isCompleted: false },
+    { id: 3, title: "SoCIT Org Portal", course: "SYSARCH", techStack: ["React", "Sass"], isCompleted: true }
+  ];
+
+  // useEffect Hook (Updates document title)
+  useEffect(() => {
+    document.title = state.darkMode ? "APC Portfolio (Dark)" : "APC Portfolio (Light)";
+  }, [state.darkMode]);
+
+  // useMemo Hook (Caches filtered list calculation)
+  const filteredProjects = useMemo(() => {
+    return projects.filter(p => filter === 'ALL' ? true : p.isCompleted);
+  }, [filter]);
+
+  // useCallback Hook (Memoizes event handler)
+  const handleSelectProject = useCallback((title) => {
+    setSelectedProject(title);
+  }, []);
+
+  // Using useTransition for non-urgent UI filter updates
+  const handleFilterChange = (newFilter) => {
     startTransition(() => {
-      setActiveRoute(route);
+      setFilter(newFilter);
     });
   };
 
-  const containerStyle = {
-    minHeight: '100vh',
-    backgroundColor: theme === 'dark' ? '#0a0a0a' : '#f8fafc',
-    color: theme === 'dark' ? '#f3f4f6' : '#0f172a',
-    transition: 'background-color 0.2s ease, color 0.2s ease',
-  };
-
   return (
-    <div style={containerStyle}>
-      <Header activeRoute={activeRoute} onNavigate={navigateTo} />
-      <main style={{ opacity: isPending ? 0.6 : 1, padding: '2rem 1.5rem' }}>
-        <Suspense fallback={<p>Loading page...</p>}>
-          {activeRoute === 'home' ? <LoggedHome /> : <LoggedProjects />}
-        </Suspense>
+    <div style={{ 
+      backgroundColor: state.darkMode ? '#121212' : '#f9f9f9', 
+      color: state.darkMode ? '#ffffff' : '#121212',
+      minHeight: '100vh' 
+    }}>
+      <LegacyBadge />
+      
+      {/* Navigation using CSS Modules & React Router */}
+      <nav className={headerStyles.navbar}>
+        <h2>Juan Dela Cruz | APC</h2>
+        <div>
+          <Link to="/" style={{ color: 'white', marginRight: '15px' }}>Projects</Link>
+          <Link to="/contact" style={{ color: 'white', marginRight: '15px' }}>Contact</Link>
+          <button onClick={() => dispatch({ type: 'TOGGLE_THEME' })}>
+            {state.darkMode ? '☀️ Light' : '🌙 Dark'}
+          </button>
+        </div>
+      </nav>
+
+      <main className="container">
+        <Routes>
+          <Route path="/" element={
+            <>
+              <div style={{ marginBottom: '1rem' }}>
+                <button onClick={() => handleFilterChange('ALL')}>All Projects</button>
+                <button onClick={() => handleFilterChange('COMPLETED')} style={{ marginLeft: '10px' }}>Completed Only</button>
+                {isPending && <span> Filtering...</span>}
+              </div>
+
+              {/* React Lists using .map() */}
+              <div className="project-grid">
+                {filteredProjects.map((proj) => (
+                  <LoggedProjectCard 
+                    key={proj.id} 
+                    {...proj} 
+                    onSelect={handleSelectProject} 
+                  />
+                ))}
+              </div>
+            </>
+          } />
+
+          <Route path="/contact" element={
+            <Suspense fallback={<div>Loading Contact Form...</div>}>
+              <ContactForm />
+            </Suspense>
+          } />
+        </Routes>
       </main>
+
+      {/* React Portal Modal */}
+      <Modal 
+        isOpen={!!selectedProject} 
+        onClose={() => setSelectedProject(null)} 
+        projectTitle={selectedProject} 
+      />
     </div>
   );
-}
+};
 
 export default function App() {
   return (
     <ThemeProvider>
-      <PortfolioLayout />
+      <Router>
+        <PortfolioContent />
+      </Router>
     </ThemeProvider>
   );
 }

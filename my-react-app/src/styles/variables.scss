@@ -1,43 +1,10 @@
-$bg-dark: #0a0a0a;
-$surface-dark: #111827;
-$primary-green: #22c55e;
-$text-light: #f3f4f6;
-$font-main: system-ui, -apple-system, sans-serif;
-$border-radius: 8px;
+$apc-blue: #003366;
+$apc-gold: #f2a900;
+$mobile-breakpoint: 768px;
 
-@mixin flex-center($direction: row, $gap: 1rem) {
-  display: flex;
-  flex-direction: $direction;
-  align-items: center;
-  justify-content: center;
-  gap: $gap;
-}
-
-%card-base {
-  background-color: $surface-dark;
-  border: 1px solid rgba($primary-green, 0.3);
-  border-radius: $border-radius;
-  padding: 1.25rem;
-}
-
-.sass-profile-section {
-  @extend %card-base;
-  font-family: $font-main;
-  color: $text-light;
-
-  h2 {
-    color: $primary-green;
-    margin-bottom: 0.5rem;
-  }
-
-  .badge-group {
-    @include flex-center(row, 0.75rem);
-
-    span {
-      background-color: $bg-dark;
-      color: $primary-green;
-      padding: 0.25rem 0.75rem;
-      border-radius: $border-radius;
-    }
-  }
+.apc-banner {
+  background-color: $apc-blue;
+  color: $apc-gold;
+  padding: 1rem;
+  text-align: center;
 }

@@ -1,22 +1,22 @@
-import { createContext, useReducer } from 'react';
+import React, { createContext, useReducer } from 'react';
 
 export const ThemeContext = createContext();
 
-function themeReducer(state, action) {
+const themeReducer = (state, action) => {
   switch (action.type) {
     case 'TOGGLE_THEME':
-      return state === 'dark' ? 'light' : 'dark';
+      return { darkMode: !state.darkMode };
     default:
       return state;
   }
-}
+};
 
-export function ThemeProvider({ children }) {
-  const [theme, dispatch] = useReducer(themeReducer, 'dark');
+export const ThemeProvider = ({ children }) => { // React Props Children
+  const [state, dispatch] = useReducer(themeReducer, { darkMode: false });
 
   return (
-    <ThemeContext.Provider value={{ theme, dispatch }}>
+    <ThemeContext.Provider value={{ state, dispatch }}>
       {children}
     </ThemeContext.Provider>
   );
-}
+};

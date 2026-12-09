@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback, useTransition, useContext, Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import { ThemeProvider, ThemeContext } from './context/ThemeContext';
 import headerStyles from './components/Header.module.css';
 import LegacyBadge from './components/LegacyBadge';
@@ -19,7 +19,6 @@ const PROJECTS = [
   { id: 3, title: 'Power Automate RPA Suite', domain: 'Automation', techStack: ['RPA', 'Excel', 'SharePoint'], isLive: true },
   { id: 4, title: 'Arduino Ultrasonic & PWM', domain: 'Hardware Prototyping', techStack: ['C++', 'HC-SR04', 'PWM'], isLive: false }
 ];
-
 
 const PortfolioShell = () => {
   const { state, dispatch } = useContext(ThemeContext);

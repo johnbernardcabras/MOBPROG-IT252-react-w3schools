@@ -5,21 +5,21 @@ const GALLERY_ITEMS = [
     id: 1,
     category: 'Featured App',
     title: 'Mimic (Feynman AI) - An educational assistant app',
-    img: '/images/mimic-app.png',
+    img: `${import.meta.env.BASE_URL}images/mimic-app.png`,
     caption: 'Interactive Feynman Technique voice & chat session built with React and Vite'
   },
   {
     id: 2,
     category: 'Cybersecurity',
     title: 'CTF Challenge Progress (28 Solved)',
-    img: '/images/ctf-progress.png',
+    img: `${import.meta.env.BASE_URL}images/ctf-progress.png`,
     caption: '17 Easy, 8 Medium, and 3 Hard challenges completed as cabras'
   },
   {
     id: 3,
     category: 'Trading',
     title: 'XAUUSD Gold Technical Analysis',
-    img: '/images/xauusd-chart.png',
+    img: `${import.meta.env.BASE_URL}images/xauusd-chart.png`,
     caption: 'Dark-mode TradingView charting and order execution practice'
   }
 ];

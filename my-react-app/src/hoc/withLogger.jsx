@@ -1,12 +1,12 @@
 import React, { useEffect } from 'react';
 
-const withLogger = (WrappedComponent, componentName) => {
+const withLogger = (WrappedComponent, sectionName) => {
   return (props) => {
     useEffect(() => {
-      console.log(`Recruiter viewed: ${componentName}`);
+      console.log(`[APC Portfolio] Viewed module: ${sectionName}`);
     }, []);
 
-    return <WrappedComponent {...props} />; // Spread Operator
+    return <WrappedComponent {...props} />;
   };
 };
 

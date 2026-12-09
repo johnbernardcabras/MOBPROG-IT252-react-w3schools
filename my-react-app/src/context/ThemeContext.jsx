@@ -11,8 +11,8 @@ const themeReducer = (state, action) => {
   }
 };
 
-export const ThemeProvider = ({ children }) => { // React Props Children
-  const [state, dispatch] = useReducer(themeReducer, { darkMode: false });
+export const ThemeProvider = ({ children }) => {
+  const [state, dispatch] = useReducer(themeReducer, { darkMode: true });
 
   return (
     <ThemeContext.Provider value={{ state, dispatch }}>

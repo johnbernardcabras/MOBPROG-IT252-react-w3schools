@@ -1,10 +1,16 @@
-$apc-blue: #003366;
-$apc-gold: #f2a900;
-$mobile-breakpoint: 768px;
+$bg-obsidian: #0b0e11;
+$bg-terminal: #12171d;
+$matrix-green: #4ade80;
+$matrix-border: #22c55e;
+$text-primary: #f3f4f6;
+$mobile-break: 768px;
 
 .apc-banner {
-  background-color: $apc-blue;
-  color: $apc-gold;
-  padding: 1rem;
+  background-color: $bg-terminal;
+  color: $matrix-green;
+  border-bottom: 1px solid $matrix-border;
+  padding: 0.75rem 1rem;
   text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
 }

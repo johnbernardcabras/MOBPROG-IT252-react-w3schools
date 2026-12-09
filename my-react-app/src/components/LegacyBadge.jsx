@@ -3,13 +3,19 @@ import React, { Component } from 'react';
 class LegacyBadge extends Component {
   constructor(props) {
     super(props);
-    this.state = { campus: "Magallanes, Makati City" };
+    this.state = {
+      student: 'John Bernard S. Cabras',
+      section: 'BSIT - IT252',
+      campus: 'Asia Pacific College, Makati City'
+    };
   }
 
   render() {
     return (
-      <div className="apc-banner" title="Official Student Status">
-        <p>BSIT / BSCS Sophomore • Asia Pacific College ({this.state.campus})</p>
+      <div className="apc-banner" title="Official APC Student Profile">
+        <p>
+          {this.state.student} · {this.state.section} · {this.state.campus}
+        </p>
       </div>
     );
   }

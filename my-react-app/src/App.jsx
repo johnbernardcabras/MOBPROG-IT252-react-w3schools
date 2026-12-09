@@ -4,68 +4,64 @@ import { ThemeProvider, ThemeContext } from './context/ThemeContext';
 import headerStyles from './components/Header.module.css';
 import LegacyBadge from './components/LegacyBadge';
 import ProjectCard from './components/ProjectCard';
+import Gallery from './components/Gallery';
 import Modal from './components/Modal';
 import withLogger from './hoc/withLogger';
 import './styles/global.css';
 import './styles/variables.scss';
 
-// React Suspense (Lazy loading the Contact Form)
-const ContactForm = lazy(() => import('./components/ContactForm'));
-
-// Wrapping ProjectCard with our HOC
+const GuestbookForm = lazy(() => import('./components/GuestbookForm'));
 const LoggedProjectCard = withLogger(ProjectCard, 'ProjectCard');
 
-const PortfolioContent = () => {
-  const { state, dispatch } = useContext(ThemeContext); // useContext
-  const [selectedProject, setSelectedProject] = useState(null); // useState
+const PROJECTS = [
+  { id: 1, title: 'Mimic (Feynman AI) - An educational assistant app', domain: 'React / Vite / Tailwind', techStack: ['React', 'Vite', 'Tailwind'], isLive: true },
+  { id: 2, title: 'Azure Ubuntu Nginx VM', domain: 'Cloud Computing', techStack: ['Azure', 'Ubuntu', 'Nginx'], isLive: true },
+  { id: 3, title: 'Power Automate RPA Suite', domain: 'Automation', techStack: ['RPA', 'Excel', 'SharePoint'], isLive: true },
+  { id: 4, title: 'Arduino Ultrasonic & PWM', domain: 'Hardware Prototyping', techStack: ['C++', 'HC-SR04', 'PWM'], isLive: false }
+];
+
+
+const PortfolioShell = () => {
+  const { state, dispatch } = useContext(ThemeContext);
+  const [modalTitle, setModalTitle] = useState(null);
   const [filter, setFilter] = useState('ALL');
-  const [isPending, startTransition] = useTransition(); // React Transitions
+  const [isPending, startTransition] = useTransition();
 
-  // Sample APC 2nd Year Projects
-  const projects = [
-    { id: 1, title: "APC Shuttle Tracker", course: "MOBPROG", techStack: ["React Native", "Firebase"], isCompleted: true },
-    { id: 2, title: "Makati Cafeteria Queue App", course: "WEBPROG", techStack: ["React", "Node.js"], isCompleted: false },
-    { id: 3, title: "SoCIT Org Portal", course: "SYSARCH", techStack: ["React", "Sass"], isCompleted: true }
-  ];
-
-  // useEffect Hook (Updates document title)
   useEffect(() => {
-    document.title = state.darkMode ? "APC Portfolio (Dark)" : "APC Portfolio (Light)";
+    document.title = state.darkMode
+      ? 'John Bernard Cabras | APC IT252 (Terminal Dark)'
+      : 'John Bernard Cabras | APC IT252 (Light)';
   }, [state.darkMode]);
 
-  // useMemo Hook (Caches filtered list calculation)
   const filteredProjects = useMemo(() => {
-    return projects.filter(p => filter === 'ALL' ? true : p.isCompleted);
+    return PROJECTS.filter((p) => (filter === 'ALL' ? true : p.isLive));
   }, [filter]);
 
-  // useCallback Hook (Memoizes event handler)
-  const handleSelectProject = useCallback((title) => {
-    setSelectedProject(title);
+  const handleSelect = useCallback((title) => {
+    setModalTitle(title);
   }, []);
 
-  // Using useTransition for non-urgent UI filter updates
-  const handleFilterChange = (newFilter) => {
-    startTransition(() => {
-      setFilter(newFilter);
-    });
+  const updateFilter = (next) => {
+    startTransition(() => setFilter(next));
   };
 
   return (
-    <div style={{ 
-      backgroundColor: state.darkMode ? '#121212' : '#f9f9f9', 
-      color: state.darkMode ? '#ffffff' : '#121212',
-      minHeight: '100vh' 
+    <div style={{
+      backgroundColor: state.darkMode ? '#0b0e11' : '#f9fafb',
+      color: state.darkMode ? '#f3f4f6' : '#111827',
+      minHeight: '100vh'
     }}>
       <LegacyBadge />
-      
-      {/* Navigation using CSS Modules & React Router */}
+
       <nav className={headerStyles.navbar}>
-        <h2>Juan Dela Cruz | APC</h2>
-        <div>
-          <Link to="/" style={{ color: 'white', marginRight: '15px' }}>Projects</Link>
-          <Link to="/contact" style={{ color: 'white', marginRight: '15px' }}>Contact</Link>
+        <span className={headerStyles.brand}>{'>_ johnbernard.cabras'}</span>
+        <div className={headerStyles.links}>
+          <Link to="/">Projects</Link>
+          <Link to="/gallery">Gallery</Link>
+          <Link to="/guestbook">Guestbook</Link>
+          <Link to="/resources">Resources</Link>
           <button onClick={() => dispatch({ type: 'TOGGLE_THEME' })}>
-            {state.darkMode ? '☀️ Light' : '🌙 Dark'}
+            {state.darkMode ? 'Light' : 'Dark'}
           </button>
         </div>
       </nav>
@@ -75,38 +71,45 @@ const PortfolioContent = () => {
           <Route path="/" element={
             <>
               <div style={{ marginBottom: '1rem' }}>
-                <button onClick={() => handleFilterChange('ALL')}>All Projects</button>
-                <button onClick={() => handleFilterChange('COMPLETED')} style={{ marginLeft: '10px' }}>Completed Only</button>
+                <button onClick={() => updateFilter('ALL')}>All Builds</button>
+                <button onClick={() => updateFilter('LIVE')} style={{ marginLeft: '0.5rem' }}>Live Only</button>
                 {isPending && <span> Filtering...</span>}
               </div>
-
-              {/* React Lists using .map() */}
-              <div className="project-grid">
+              <div className="responsive-grid">
                 {filteredProjects.map((proj) => (
-                  <LoggedProjectCard 
-                    key={proj.id} 
-                    {...proj} 
-                    onSelect={handleSelectProject} 
+                  <LoggedProjectCard
+                    key={proj.id}
+                    {...proj}
+                    darkMode={state.darkMode}
+                    onSelect={handleSelect}
                   />
                 ))}
               </div>
             </>
           } />
 
-          <Route path="/contact" element={
-            <Suspense fallback={<div>Loading Contact Form...</div>}>
-              <ContactForm />
+          <Route path="/gallery" element={<Gallery onPreview={handleSelect} />} />
+
+          <Route path="/guestbook" element={
+            <Suspense fallback={<div>Loading Guestbook...</div>}>
+              <GuestbookForm />
             </Suspense>
+          } />
+
+          <Route path="/resources" element={
+            <section>
+              <h2>Resource Documentation (Rubric #6)</h2>
+              <ul>
+                <li>W3Schools React Tutorial — ES6, JSX, Hooks, Forms, Router</li>
+                <li>Vite, React Router DOM, and Dart Sass</li>
+                <li>Personal screenshots &amp; project documentation by John Bernard Cabras</li>
+              </ul>
+            </section>
           } />
         </Routes>
       </main>
 
-      {/* React Portal Modal */}
-      <Modal 
-        isOpen={!!selectedProject} 
-        onClose={() => setSelectedProject(null)} 
-        projectTitle={selectedProject} 
-      />
+      <Modal isOpen={!!modalTitle} onClose={() => setModalTitle(null)} title={modalTitle} />
     </div>
   );
 };
@@ -115,7 +118,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <Router>
-        <PortfolioContent />
+        <PortfolioShell />
       </Router>
     </ThemeProvider>
   );
